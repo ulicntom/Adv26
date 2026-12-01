@@ -34,7 +34,7 @@ int partA(vector<int> &vec) {
         int curr = pq.top().second; 
         res *= curr;
         cout << pq.top().second << endl;
-        while( curr == pq.top().second)
+        while(!pq.empty() && curr == pq.top().second)
             pq.pop();
     }
     return res;
@@ -54,7 +54,7 @@ int partB(vector<int> &vec) {
         int curr = pq.top().second; 
         res *= curr;
         cout << pq.top().second << endl;
-        while( curr == pq.top().second)
+        while(!pq.empty() && curr == pq.top().second)
             pq.pop();
     }
     return res;
@@ -67,5 +67,5 @@ int main() {
     cout << res << endl;
     res = partB(vec);
     cout << res << endl;
-    return 1;
+    return 0;
 }
