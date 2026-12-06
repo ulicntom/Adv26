@@ -62,8 +62,7 @@ int partB(vector<string> &arr) {
                 for (int j = i; j < arr.size(); j++) {
                     for (int l = k + 1; l < arr[0].size(); l++) {
                         if (arr[j][l] == '#') {
-                            cout << "i:" << i << "k" << k << "j" << j << "l"
-                                 << l << endl;
+                            // cout << "i:" << i << "k" << k << "j" << j << "l" << l << endl;
                             // find vector, rotate by 90deg (a,b) rot = (b,-a)
                             // "send rotated vector from a and b, if it lands in
                             // bounds in # valid sqaure"

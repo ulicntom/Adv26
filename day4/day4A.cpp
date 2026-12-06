@@ -1,8 +1,6 @@
 #include <fstream>
 #include <iostream>
-#include <queue>
 #include <string>
-#include <unordered_map>
 #include <vector>
 
 using namespace std;
@@ -35,20 +33,26 @@ void read(vector<string> &arr, string name) {
     return;
 }
 
-int partA(vector<string> &arr) {
+int findMinPattern(vector<string> &arr) {
     int res = 0;
-    bool valid = true;
     for (string &str : arr) {
+        //size of step to check
         for (size_t i = 1; i <= str.size(); i++) {
-            valid = true;
-            for (size_t k = 0; k < str.size() && valid; k++)
+            bool valid = true;
+            //starting point(need to test each starting possition possible in step)
+            for (size_t k = 0; k < i && valid; k++) {
+                char curr = '?';
+                //find first non ? and then jump by step size, if its not ? or it same its valid
                 for (size_t j = k; j < str.size(); j += i) {
-                    if (str[j] != str[k] && (str[j] != '?' && str[k] != '?')) {
+                    if (str[j] != '?' && curr == '?')
+                        curr = str[j];
+                    if (str[j] != curr && (str[j] != '?' && curr != '?')) {
                         valid = false;
                         break;
                     }
                 }
-            if(valid){
+            }
+            if (valid) {
                 res += i;
                 // cout << i << endl;
                 break;
@@ -62,17 +66,17 @@ int main() {
     vector<string> arr;
     string str;
 
-    //partB
-    // read(str, "test.txt");
+    // partB
+    //  read(str, "test.txt");
     read(str, "input.txt");
     arr.push_back(str);
-    res = partA(arr);
-    cout << res << endl;
-    
-    //partA
+    res = findMinPattern(arr);
+    cout << "Part B: " << res << endl;
+
+    // findMinPattern
     // read(arr, "test.txt");
     read(arr, "input.txt");
-    res = partA(arr);
-    cout << res << endl;
+    res = findMinPattern(arr);
+    cout << "Part A: " << res << endl;
     return 0;
 }
